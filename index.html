@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b5cab">
+  <title>AR Hospital – Panduan Peralatan Rumah Sakit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brandmark">✚</div>
+    <div><strong>AR Hospital</strong><small>Panduan Peralatan Rumah Sakit</small></div>
+    <button id="homeBtn" class="icon-btn" aria-label="Beranda">⌂</button>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">MEDIA EDUKASI INTERAKTIF</span>
+          <h1>Kenali peralatan rumah sakit dengan cara yang lebih visual.</h1>
+          <p>Pelajari nama, fungsi, cara kerja umum, dan komponen utama peralatan rumah sakit melalui model 3D interaktif.</p>
+          <button id="startBtn" class="primary">Mulai Jelajahi <span>→</span></button>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="medical-cross">✚</div>
+          <div class="art-card">3D <small>MEDICAL</small></div>
+          <span class="floating f1">＋</span><span class="floating f2">✚</span>
+        </div>
+      </div>
+      <div class="feature-row">
+        <article><b>01</b><strong>Model 3D</strong><p>Lihat bentuk alat dari berbagai sudut.</p></article>
+        <article><b>02</b><strong>Informasi</strong><p>Pelajari fungsi dan komponen alat.</p></article>
+        <article><b>03</b><strong>Mode Kamera</strong><p>Tempatkan model pada tampilan kamera perangkat.</p></article>
+      </div>
+    </section>
+
+    <section id="catalogScreen" class="screen">
+      <div class="section-heading">
+        <div><span class="eyebrow">KATALOG EDUKASI</span><h2>Pilih kategori peralatan</h2><p>Pilih salah satu alat untuk melihat model 3D dan informasinya.</p></div>
+        <button id="cameraTopBtn" class="secondary">Buka Kamera</button>
+      </div>
+      <div id="categoryGrid" class="category-grid"></div>
+    </section>
+
+    <section id="detailScreen" class="screen">
+      <button id="backCatalog" class="back">← Kembali ke kategori</button>
+      <div class="detail-layout">
+        <div class="viewer-card">
+          <div class="viewer-header"><span class="live-dot"></span> PRATINJAU MODEL 3D <span class="viewer-hint">Seret untuk memutar</span></div>
+          <div id="viewer" class="viewer">
+            <div class="viewer-loading">Menyiapkan model 3D…</div>
+          </div>
+          <div class="viewer-controls">
+            <button id="rotateBtn" class="secondary">↻ Putar otomatis</button>
+            <button id="resetBtn" class="secondary">Atur ulang</button>
+            <button id="cameraBtn" class="primary">Coba Mode Kamera</button>
+          </div>
+        </div>
+        <aside class="info-card">
+          <span class="eyebrow">INFORMASI PERALATAN</span>
+          <h2 id="itemName">Nama alat</h2>
+          <p id="itemIntro" class="intro"></p>
+          <div class="info-block"><h3>Fungsi</h3><p id="itemFunction"></p></div>
+          <div class="info-block"><h3>Cara kerja umum</h3><p id="itemHow"></p></div>
+          <div class="info-block"><h3>Komponen utama</h3><ul id="itemParts"></ul></div>
+          <p class="disclaimer">Informasi ini untuk edukasi umum, bukan petunjuk penggunaan klinis.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="cameraScreen" class="screen camera-screen">
+      <div class="camera-title"><button id="closeCamera" class="back">← Kembali</button><div><strong>Mode Kamera</strong><small>Pratinjau 3D pada tampilan kamera</small></div></div>
+      <div class="camera-stage" id="mindarContainer">
+        <div id="cameraPlaceholder" class="camera-placeholder"><div class="camera-symbol">▣</div><strong>Kamera dan pelacakan belum aktif</strong><p>Tekan Mulai Pelacakan, lalu arahkan kamera ke marker AR Hospital.</p></div>
+        <div id="trackingStatus" class="tracking-status">STATUS: MENUNGGU KAMERA</div>
+      </div>
+      <div class="camera-actions"><button id="enableCamera" class="primary">Mulai Pelacakan Marker</button><button id="stopCamera" class="secondary">Matikan Kamera</button></div>
+      <p class="camera-note">Cetak marker AR Hospital pada kertas, letakkan rata, lalu arahkan kamera dari jarak sekitar 20–50 cm. Model 3D akan muncul ketika gambar marker dikenali.</p>
+      <div class="marker-download"><strong>Marker yang digunakan</strong><a href="targets/AR_Hospital_Marker.png" target="_blank">Lihat / cetak Marker AR Hospital</a><span>Marker harus dikompilasi menjadi file <code>AR_Hospital_Marker.mind</code> sebelum pelacakan dapat dijalankan.</span></div>
+    </section>
+  </main>
+
+  <footer>AR Hospital · Proyek Teknologi AR/VR · Media edukasi peralatan rumah sakit</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

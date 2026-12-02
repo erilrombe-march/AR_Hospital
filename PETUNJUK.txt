@@ -1,0 +1,2 @@
+Kompilasi AR_Hospital_Marker.png melalui MindAR Image Target Compiler.
+Simpan hasilnya di folder ini dengan nama AR_Hospital_Marker.mind.
